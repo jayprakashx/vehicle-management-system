@@ -1,16 +1,55 @@
-# React + Vite
+# Vehicle Entry Exit Management System (MERN)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📌 Project Overview
+This project is a full-stack Vehicle Entry Exit Management System developed using the MERN stack. 
+It is designed to manage vehicle entry and exit records digitally in an organized and efficient way.
 
-Currently, two official plugins are available:
+The system allows admins to add vehicle details, track vehicle movements, and maintain records through a user-friendly dashboard.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🛠️ Tech Stack
+- Frontend: React (Vite)
+- Backend: Node.js, Express.js
+- Database: MongoDB
+- Styling: CSS
+- Version Control: Git & GitHub
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ⚙️ Features (Phase 1 – Completed)
+- Add vehicle details
+- View vehicle entry & exit records
+- Dashboard interface
+- Backend API integration
+- MongoDB database connectivity
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 📂 Project Structure
+
+/backend
+  ├── server.js
+  ├── routes.js
+  ├── VehicleModel.js
+/frontend
+  ├── src/
+  ├── components/
+
+
+
+
+---
+
+## 🚀 Future Enhancements (Phase 2 & Phase 3)
+- User Authentication (Admin / Guard roles)
+- Role-based access control
+- Live vehicle entry using camera (planned)
+- Analytics dashboard
+- Deployment on cloud
+
+---
+
+## 🧑‍💻 Developer
+Jay Prakash Bahalia 
+B.Tech CSE | MERN Stack Learner  
