@@ -1,0 +1,881 @@
+/* CSS Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* --- JSL ORANGE BRANDING & THEME --- */
+    --primary-color: #f77f00; /* JSL Primary Orange (Used for buttons, accents, table header) */
+    --primary-dark: #cc6a00; /* Darker Orange (Used for button hover, primary text) */
+    --primary-light: #ffb869; /* Lighter Orange for softer accents */
+    
+    /* Secondary/Sidebar Color: Using a deep dark gray for high contrast sidebar */
+    --secondary-color: #2c2c2c; 
+
+    /* Existing standard colors */
+    --danger-color: #ff6b6b;
+    --warning-color: #ff9f43;
+    --success-color: #1dd1a1;
+    --gray-100: #f8f9fa;
+    --gray-200: #e9ecef;
+    --gray-300: #dee2e6;
+    --gray-400: #ced4da;
+    --gray-500: #adb5bd;
+    --gray-600: #6c757d;
+    --gray-700: #495057;
+    --gray-800: #343a40;
+    --gray-900: #212529;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--gray-100);
+    color: var(--gray-800);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* --- FIX: Screen Management for SPA --- */
+/* Makes screens overlap rather than stack, solving the scrolling/overlap issue */
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    position: absolute; 
+    top: 0;
+    left: 0;
+}
+
+#loginScreen {
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    background-color: var(--gray-100);
+}
+
+#appContainer {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+#loginScreen.active {
+    display: flex;
+}
+
+#appContainer.active {
+    display: flex;
+}
+
+/* Login Screen Styles */
+.login-container {
+    max-width: 450px;
+    padding: 40px;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+}
+
+.login-header {
+    margin-bottom: 40px;
+}
+
+.company-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: var(--primary-color); /* Now Orange */
+}
+
+.company-logo i {
+    font-size: 2.5rem;
+}
+
+.company-logo h2 {
+    font-size: 1.8rem;
+}
+
+.login-header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: var(--primary-dark); /* Now Darker Orange */
+}
+
+.subtitle {
+    color: var(--gray-600);
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.login-description {
+    color: var(--gray-500);
+    font-size: 0.95rem;
+    margin-top: 10px;
+}
+
+/* Form Styles */
+.login-form {
+    margin-top: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--gray-700);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color); /* Now Orange */
+    /* Updated rgba shadow to match the orange primary color */
+    box-shadow: 0 0 0 3px rgba(247, 127, 0, 0.15); 
+}
+
+/* Button Styles */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color); /* Now Orange */
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-login:hover {
+    background-color: var(--primary-dark); /* Now Darker Orange */
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-primary {
+    padding: 12px 24px;
+    background-color: var(--primary-color); /* Now Orange */
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark); /* Now Darker Orange */
+}
+
+.btn-secondary {
+    padding: 12px 24px;
+    background-color: white;
+    color: var(--gray-700);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--gray-100);
+    border-color: var(--gray-400);
+}
+
+/* Demo Credentials */
+.demo-credentials {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: var(--gray-100);
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+    color: var(--gray-600);
+}
+
+.login-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gray-200);
+    color: var(--gray-500);
+    font-size: 0.85rem;
+}
+
+/* Main Application Styles */
+#appContainer {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 250px;
+    /* BACKGROUND CHANGE: Use the new dark gray secondary color */
+    background-color: var(--secondary-color); 
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 25px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+/* Added style for the new logo image */
+.sidebar-header .logo img {
+    height: 35px; /* Adjust height as needed */
+    width: auto;
+    object-fit: contain;
+}
+
+.logo i {
+    font-size: 2rem;
+}
+
+.logo h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.company-name {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 25px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: var(--transition);
+    border-left: 4px solid transparent;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.nav-link.active {
+    /* ACTIVE LINK BORDER/BACKGROUND CHANGE: Use JSL Orange */
+    background-color: rgba(247, 127, 0, 0.2); /* Soft Orange background */
+    color: white;
+    border-left-color: var(--primary-color);
+}
+
+.nav-link i {
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-info-sidebar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+}
+
+.user-info-sidebar i {
+    font-size: 1.5rem;
+}
+
+.btn-logout {
+    width: 100%;
+    padding: 12px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-logout:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Main Content Area */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.main-header {
+    background-color: white;
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left h1 {
+    font-size: 1.8rem;
+    color: var(--primary-dark); /* Now Darker Orange */
+    margin-bottom: 5px;
+}
+
+.header-left p {
+    color: var(--gray-600);
+    font-size: 0.95rem;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.current-time {
+    padding: 8px 15px;
+    background: var(--gray-100);
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+    color: var(--gray-600);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background-color: var(--gray-100);
+    border-radius: var(--border-radius);
+}
+
+.user-info i {
+    font-size: 1.5rem;
+    color: var(--primary-color); /* Now Orange */
+}
+
+.content-container {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    background-color: var(--gray-100);
+}
+
+
+.page-content {
+    display: none;
+    width: 100%;
+}
+
+.page-content.active {
+    display: block;
+}
+
+
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.stat-icon.total {
+    /* ICON BACKGROUND CHANGE: Use JSL Orange transparent */
+    background-color: rgba(247, 127, 0, 0.1);
+    color: var(--primary-color);
+}
+
+.stat-icon.inside {
+    background-color: rgba(29, 209, 161, 0.1);
+    color: var(--success-color);
+}
+
+.stat-icon.exited {
+    background-color: rgba(255, 107, 107, 0.1);
+    color: var(--danger-color);
+}
+
+.stat-info h3 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.stat-info p {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.table-header h2 {
+    color: var(--gray-800);
+}
+
+.table-container {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    overflow-x: auto;
+}
+
+table {
+    min-width: 900px;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    /* TABLE HEADER BACKGROUND CHANGE: Use JSL Orange */
+    background-color: var(--primary-color);
+    color: white;
+}
+
+thead th {
+    padding: 18px 16px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--gray-200);
+    transition: var(--transition);
+}
+
+tbody tr:hover {
+    background-color: var(--gray-100);
+}
+
+tbody td {
+    padding: 16px;
+    color: var(--gray-700);
+}
+
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status-badge.inside {
+    background-color: rgba(29, 209, 161, 0.1);
+    color: var(--success-color);
+}
+
+.status-badge.exited {
+    background-color: rgba(255, 107, 107, 0.1);
+    color: var(--danger-color);
+}
+
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-action.exit {
+    background-color: rgba(255, 107, 107, 0.1);
+    color: var(--danger-color);
+}
+
+.btn-action.exit:hover {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-action.delete {
+    background-color: rgba(108, 117, 125, 0.1);
+    color: var(--gray-600);
+}
+
+.btn-action.delete:hover {
+    background-color: var(--gray-600);
+    color: white;
+}
+
+
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.form-description {
+    color: var(--gray-600);
+    margin-bottom: 30px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gray-200);
+}
+
+
+.profile-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    /* AVATAR BACKGROUND CHANGE: Use JSL Orange transparent */
+    background-color: rgba(247, 127, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: var(--primary-color);
+}
+
+.profile-info h2 {
+    font-size: 2rem;
+    color: var(--primary-dark); /* Now Darker Orange */
+    margin-bottom: 5px;
+}
+
+.profile-role {
+    font-size: 1.1rem;
+    color: var(--primary-color); /* Now Orange */
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.profile-department {
+    color: var(--gray-600);
+}
+
+.profile-details {
+    margin-bottom: 40px;
+}
+
+.profile-details h3 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: var(--gray-800);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.detail-item {
+    padding: 20px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.detail-item label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin-bottom: 8px;
+}
+
+.detail-item p {
+    font-size: 1.1rem;
+    color: var(--gray-800);
+    font-weight: 500;
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    color: var(--primary-dark); /* Now Darker Orange */
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--gray-500);
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    padding: 20px;
+    border-top: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        /* Adjusted the collapse size slightly for better fit */
+        width: 80px; 
+    }
+    
+    .logo h2, .company-name, .nav-link span, .sidebar-footer .user-info-sidebar span {
+        display: none;
+    }
+    
+    .logo i, .nav-link i {
+        font-size: 1.5rem;
+        margin: 0 auto;
+    }
+    /* Ensure the logo image is centered in collapse mode */
+    .sidebar-header .logo img {
+         margin: 0 auto;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 15px 0;
+    }
+    
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .stats-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        margin: 40px 20px;
+        padding: 30px 20px;
+    }
+    
+    .content-container {
+        padding: 20px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Added style for the new logo image */
+.sidebar-header .logo img {
+    height: 35px; /* Ensures the logo fits well */
+    width: auto;
+    object-fit: contain;
+}
